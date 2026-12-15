@@ -1,0 +1,214 @@
+/* ===== HERO ===== */
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: var(--hero-yellow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 clamp(16px, 2.2vw, 28px) clamp(14px, 2.2vh, 22px) clamp(16px, 2.2vw, 28px);
+}
+
+/* Аватар: прижат вправо + в 2.25 раза больше */
+.hero-avatar-wrap {
+    position: absolute;
+    right: 0;
+    top: 46%;
+    height: min(171vh, 1395px);
+    aspect-ratio: 1 / 1;
+    z-index: 1;
+    pointer-events: none;
+    transform: translate(8vw, -50%);
+    animation: avatarSlideIn 1.15s cubic-bezier(.22, 1, .36, 1) both;
+    will-change: transform;
+}
+
+.hero-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+@keyframes avatarSlideIn {
+    0% {
+        opacity: 0.85;
+        transform: translate(-125vw, -50%);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(8vw, -50%);
+    }
+}
+
+/* Нижний ряд: текст слева, соцсети справа */
+.hero-bottom {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.hero-text {
+    max-width: 100%;
+    filter: blur(var(--ui-blur));
+    -webkit-filter: blur(var(--ui-blur));
+}
+
+.hero-title {
+    font-size: clamp(3.2rem, 8.2vw, 5.7rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    color: var(--hero-ink);
+    margin-bottom: 4px;
+}
+
+.hero-title span {
+    color: var(--hero-ink);
+}
+
+.hero-subtitle {
+    font-size: clamp(0.68rem, 1.15vw, 0.95rem);
+    color: rgba(10, 10, 15, 0.78);
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+}
+
+/* Соцсети: горизонтальный список, без фона */
+.hero-socials {
+    position: relative;
+    list-style: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+    filter: blur(var(--ui-blur));
+    -webkit-filter: blur(var(--ui-blur));
+}
+
+.social-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: transparent;
+    border: none;
+    color: var(--hero-ink);
+    text-decoration: none;
+    transition: transform .2s ease;
+}
+
+.social-icon-btn svg {
+    width: 27px;
+    height: 27px;
+    animation: socialLightPulse 3.6s ease-in-out infinite;
+}
+
+.hero-socials li:nth-child(2) .social-icon-btn svg {
+    animation-delay: .45s;
+}
+
+.hero-socials li:nth-child(3) .social-icon-btn svg {
+    animation-delay: .9s;
+}
+
+.hero-socials li:nth-child(4) .social-icon-btn svg {
+    animation-delay: 1.35s;
+}
+
+.hero-socials li:nth-child(5) .social-icon-btn svg {
+    animation-delay: 1.8s;
+}
+
+.social-icon-btn:hover {
+    transform: translateY(-4px) scale(1.1);
+}
+
+@keyframes socialLightPulse {
+    0% {
+        filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.05));
+        opacity: .82;
+    }
+
+    45% {
+        filter: drop-shadow(0 0 9px rgba(255, 255, 255, 0.65));
+        opacity: 1;
+    }
+
+    100% {
+        filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.1));
+        opacity: .86;
+    }
+}
+
+@media (max-width: 700px) {
+    .hero {
+        padding: 0 16px 16px;
+    }
+
+    .hero-avatar-wrap {
+        right: 50%;
+        top: 34%;
+        height: min(115vh, 600px);
+        transform: translate(50%, -50%);
+        animation: avatarSlideInMobile 1.15s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    @keyframes avatarSlideInMobile {
+        0% {
+            opacity: 0.85;
+            transform: translate(-125vw, -50%);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translate(50%, -50%);
+        }
+    }
+
+    .hero-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .hero-title {
+        font-size: clamp(2.4rem, 11vw, 3.4rem);
+    }
+
+    .hero-subtitle {
+        white-space: normal;
+        font-size: .78rem;
+    }
+
+    .hero-socials {
+        align-self: flex-end;
+        gap: 8px;
+    }
+
+    .social-icon-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .social-icon-btn svg {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+.hero-avatar-img,
+.hero-text,
+.hero-socials {
+    will-change: transform;
+}

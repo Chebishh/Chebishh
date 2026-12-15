@@ -1,0 +1,326 @@
+@property --ui-blur {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 1px;
+}
+
+:root {
+    --bg: #0a0a0f;
+    --bg-card: #14141c;
+    --fg: #e8e8f0;
+    --muted: #8a8a9a;
+    --accent: #ffcc00;
+    --accent-2: #7c5cff;
+    --accent-3: #22d3ee;
+    --border: #262635;
+    --hero-yellow: #ffbd00;
+    --hero-ink: #0a0a0f;
+    --glitch-red: #ff2d2d;
+    --ui-blur: 1px;
+
+    /* Параметры глобального глитча (перезаписываются из JS) */
+    --g-x: 0px;
+    --g-y: 0px;
+    --g-skew: 0deg;
+    --g-chroma: 4px;
+    --g-dur: 140ms;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Хаотичный блюр UI: 0.25px <-> 1px, 25s */
+#app {
+    --ui-blur: 1px;
+    animation: uiBlurChaos 25s infinite alternate ease-in-out;
+}
+
+@keyframes uiBlurChaos {
+    0% {
+        --ui-blur: 0.25px;
+    }
+
+    7% {
+        --ui-blur: 0.82px;
+    }
+
+    15% {
+        --ui-blur: 0.34px;
+    }
+
+    23% {
+        --ui-blur: 0.97px;
+    }
+
+    31% {
+        --ui-blur: 0.41px;
+    }
+
+    39% {
+        --ui-blur: 0.76px;
+    }
+
+    47% {
+        --ui-blur: 0.28px;
+    }
+
+    55% {
+        --ui-blur: 1px;
+    }
+
+    63% {
+        --ui-blur: 0.37px;
+    }
+
+    71% {
+        --ui-blur: 0.89px;
+    }
+
+    79% {
+        --ui-blur: 0.31px;
+    }
+
+    87% {
+        --ui-blur: 0.68px;
+    }
+
+    94% {
+        --ui-blur: 0.26px;
+    }
+
+    100% {
+        --ui-blur: 0.25px;
+    }
+}
+
+/* Фоновый шум */
+.noise {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Орбы в палитре глитча: жёлтый + красный */
+.glow-orbs {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.28;
+    will-change: transform, opacity;
+}
+
+.orb-1 {
+    width: 520px;
+    height: 520px;
+    background: var(--hero-yellow);
+    top: -160px;
+    left: -120px;
+    animation: orbDriftYellow 18s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+    width: 420px;
+    height: 420px;
+    background: var(--glitch-red);
+    bottom: -120px;
+    right: -100px;
+    animation: orbDriftRed 22s ease-in-out infinite alternate;
+}
+
+@keyframes orbDriftYellow {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.24;
+    }
+
+    35% {
+        transform: translate(70px, 40px) scale(1.08);
+        opacity: 0.34;
+    }
+
+    70% {
+        transform: translate(-30px, 80px) scale(0.96);
+        opacity: 0.28;
+    }
+
+    100% {
+        transform: translate(40px, -20px) scale(1.04);
+        opacity: 0.3;
+    }
+}
+
+@keyframes orbDriftRed {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.26;
+    }
+
+    40% {
+        transform: translate(-80px, -50px) scale(1.06);
+        opacity: 0.34;
+    }
+
+    75% {
+        transform: translate(30px, -30px) scale(0.94);
+        opacity: 0.22;
+    }
+
+    100% {
+        transform: translate(-40px, 50px) scale(1.02);
+        opacity: 0.3;
+    }
+}
+
+/* Появление секций */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* ===== GLOBAL GLITCH PULSE (вся страница разом, переменная сила) ===== */
+body.glitch-pulse .section-title,
+body.glitch-pulse .hero-title,
+body.glitch-pulse .hero-subtitle {
+    animation: glitchText var(--g-dur) steps(1, end) 1;
+}
+
+body.glitch-pulse .bento-cta,
+body.glitch-pulse .project a,
+body.glitch-pulse .contact-card,
+body.glitch-pulse .hero-socials li {
+    animation: glitchElement var(--g-dur) steps(1, end) 1;
+}
+
+@keyframes glitchText {
+    0% {
+        transform: translate(0, 0) skew(0);
+        text-shadow: none;
+        clip-path: none;
+    }
+
+    18% {
+        transform: translate(var(--g-x), var(--g-y)) skew(var(--g-skew));
+        text-shadow: var(--g-chroma) 0 0 var(--glitch-red),
+            calc(var(--g-chroma) * -1) 0 0 var(--hero-yellow);
+        clip-path: inset(12% 0 66% 0);
+    }
+
+    38% {
+        transform: translate(calc(var(--g-x) * -0.8), calc(var(--g-y) * -0.7)) skew(calc(var(--g-skew) * -1));
+        text-shadow: calc(var(--g-chroma) * -1) 0 0 var(--glitch-red),
+            var(--g-chroma) 0 0 var(--hero-yellow);
+        clip-path: inset(52% 0 22% 0);
+    }
+
+    58% {
+        transform: translate(calc(var(--g-x) * 0.5), calc(var(--g-y) * 0.5)) skew(calc(var(--g-skew) * 0.6));
+        text-shadow: calc(var(--g-chroma) * 0.6) 0 0 var(--glitch-red),
+            calc(var(--g-chroma) * -0.6) 0 0 var(--hero-yellow);
+        clip-path: inset(30% 0 48% 0);
+    }
+
+    78% {
+        transform: translate(calc(var(--g-x) * -0.3), calc(var(--g-y) * 0.2)) skew(calc(var(--g-skew) * -0.4));
+        text-shadow: calc(var(--g-chroma) * 0.3) 0 0 var(--glitch-red),
+            calc(var(--g-chroma) * -0.3) 0 0 var(--hero-yellow);
+        clip-path: inset(76% 0 4% 0);
+    }
+
+    100% {
+        transform: translate(0, 0) skew(0);
+        text-shadow: none;
+        clip-path: none;
+    }
+}
+
+@keyframes glitchElement {
+    0% {
+        transform: translate(0, 0) skew(0);
+        filter: none;
+        opacity: 1;
+    }
+
+    22% {
+        transform: translate(calc(var(--g-x) * 0.6), calc(var(--g-y) * 0.6)) skew(var(--g-skew));
+        filter: drop-shadow(var(--g-chroma) 0 0 var(--glitch-red)) drop-shadow(calc(var(--g-chroma) * -1) 0 0 var(--hero-yellow));
+        opacity: .72;
+    }
+
+    45% {
+        transform: translate(calc(var(--g-x) * -0.6), calc(var(--g-y) * 0.5)) skew(calc(var(--g-skew) * -1));
+        filter: drop-shadow(calc(var(--g-chroma) * -1) 0 0 var(--glitch-red)) drop-shadow(var(--g-chroma) 0 0 var(--hero-yellow));
+        opacity: 1;
+    }
+
+    68% {
+        transform: translate(calc(var(--g-x) * 0.35), calc(var(--g-y) * -0.35)) skew(calc(var(--g-skew) * 0.5));
+        filter: none;
+        opacity: .85;
+    }
+
+    86% {
+        transform: translate(calc(var(--g-x) * -0.2), 0) skew(calc(var(--g-skew) * -0.25));
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(0, 0) skew(0);
+        filter: none;
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body.glitch-pulse .section-title,
+    body.glitch-pulse .hero-title,
+    body.glitch-pulse .hero-subtitle,
+    body.glitch-pulse .bento-cta,
+    body.glitch-pulse .project a,
+    body.glitch-pulse .contact-card,
+    body.glitch-pulse .hero-socials li {
+        animation: none !important;
+    }
+}

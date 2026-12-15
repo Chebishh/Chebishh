@@ -1,11 +1,305 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Chebishh | ЧБШ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap"
+        rel="stylesheet">
+
+    <link rel="shortcut icon" href="src/brand/avatar.png" type="image/png">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/preloader.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/sections.css">
 </head>
+
 <body>
-    
+
+    <div id="preloader" class="preloader">
+        <div class="glitch" data-text="Chebishh">Chebishh</div>
+    </div>
+
+    <div id="app" class="app hidden">
+        <div class="noise"></div>
+        <div class="glow-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+        </div>
+
+        <nav class="navbar" id="navbar">
+            <div class="nav-island">
+                <a href="#about" data-i18n="nav.about">Обо мне</a>
+                <a href="#projects" data-i18n="nav.projects">Проекты</a>
+                <a href="#art" data-i18n="nav.art">Арты</a>
+                <a href="#contacts" data-i18n="nav.contacts">Контакты</a>
+                <span class="nav-sep"></span>
+                <button class="lang-switch" id="lang-toggle" aria-label="Switch language">
+                    <span class="lang-option" data-lang="en">EN</span>
+                    <span class="lang-divider">/</span>
+                    <span class="lang-option active" data-lang="ru">RU</span>
+                </button>
+            </div>
+        </nav>
+
+        <header class="hero" id="hero">
+            <div class="hero-avatar-wrap" id="hero-avatar-wrap">
+                <img src="src/brand/avatar.png" alt="Chebishh avatar" class="hero-avatar-img">
+            </div>
+
+            <div class="hero-bottom">
+                <div class="hero-text">
+                    <h1 class="hero-title" data-i18n="hero.title">Привет, я <span>Chebishh</span></h1>
+                    <p class="hero-subtitle" data-i18n="hero.subtitle">Разработчик ПО и игр · Компиляторостроитель ·
+                        Создатель языка Ely · Художник · Стример</p>
+                </div>
+
+                <ul class="hero-socials" aria-label="Social links">
+                    <li>
+                        <a href="https://www.twitch.tv/chebishh" target="_blank" rel="noopener" class="social-icon-btn"
+                            aria-label="Twitch" title="Twitch">
+                            <svg viewBox="0 0 24 24" width="27" height="27" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://t.me/scnddage" target="_blank" rel="noopener" class="social-icon-btn"
+                            aria-label="Telegram" title="Telegram">
+                            <svg viewBox="0 0 24 24" width="27" height="27" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.donationalerts.com/r/chebishh" target="_blank" rel="noopener"
+                            class="social-icon-btn" aria-label="DonationAlerts" title="DonationAlerts">
+                            <svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true" fill="currentColor">
+                                <text x="12" y="12" text-anchor="middle" dominant-baseline="central"
+                                    font-family="Inter, Arial, sans-serif" font-size="14" font-weight="900"
+                                    letter-spacing="-1">DA</text>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.tiktok.com/@chebishh" target="_blank" rel="noopener"
+                            class="social-icon-btn" aria-label="TikTok" title="TikTok">
+                            <svg viewBox="0 0 24 24" width="27" height="27" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/Chebishh" target="_blank" rel="noopener" class="social-icon-btn"
+                            aria-label="GitHub" title="GitHub">
+                            <svg viewBox="0 0 24 24" width="27" height="27" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </header>
+
+        <section id="about" class="section about-full reveal">
+            <div class="container about-full-grid">
+                <div class="about-content">
+                    <h2 class="section-title" data-i18n="about.title">Обо мне</h2>
+                    <p data-i18n="about.p1">Я — стример, разработчик и digital-художник</p>
+                    <p data-i18n="about.p2">Стримлю на твиче по расписанию среда–суббота игры, реакции, часто колаборируюсь с сосквадовцами из BDB Squad</p>
+                    <p data-i18n="about.p3">Разрабатываю программы для упрощения вашей жизни, пишу свой язык программирования Ely, обо всём делюсь в своём telegram-канале</p>
+                    <p data-i18n="about.p4">Рисую арты (вроде как даже красиво), планирую начать принимать заказы на арты</p>
+                    <p data-i18n="about.p5">Также планирую развиваться в области озвучки и завести канал на YouTube</p>
+                </div>
+
+                <aside class="about-schedule">
+                    <svg class="schedule-logo" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="currentColor" d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/>
+                    </svg>
+                    <span class="bento-label" data-i18n="about.schedule.label">Расписание</span>
+                    <p class="schedule-time" data-i18n="about.schedule.text">Среда и суббота · 18:00 МСК</p>
+                    <a class="bento-cta" href="https://www.twitch.tv/chebishh" target="_blank" rel="noopener" data-i18n="about.cta">Смотреть на Twitch →</a>
+                </aside>
+            </div>
+        </section>
+
+        <section id="stack" class="section reveal">
+            <div class="container">
+                <h2 class="section-title" data-i18n="stack.title">Стек и навыки</h2>
+                <div class="stack-layout">
+                    <div class="stack-list" id="stack-list" role="tablist" aria-label="Stack">
+                        <button class="stack-pill active" type="button" data-stack="python" data-i18n="stack.python.label">Python</button>
+                        <button class="stack-pill" type="button" data-stack="cpp" data-i18n="stack.cpp.label">C++</button>
+                        <button class="stack-pill" type="button" data-stack="ely" data-i18n="stack.ely.label">Ely</button>
+                        <button class="stack-pill" type="button" data-stack="js" data-i18n="stack.js.label">JavaScript</button>
+                        <button class="stack-pill" type="button" data-stack="gdscript" data-i18n="stack.gdscript.label">GDScript</button>
+                        <button class="stack-pill" type="button" data-stack="json" data-i18n="stack.json.label">JSON</button>
+                        <button class="stack-pill" type="button" data-stack="htmlcss" data-i18n="stack.htmlcss.label">HTML &amp; CSS</button>
+                        <button class="stack-pill" type="button" data-stack="clickteam" data-i18n="stack.clickteam.label">Clickteam Fusion</button>
+                        <button class="stack-pill" type="button" data-stack="photoshop" data-i18n="stack.photoshop.label">Photoshop / Photocraft</button>
+                        <button class="stack-pill" type="button" data-stack="animate" data-i18n="stack.animate.label">Adobe Animate</button>
+                    </div>
+
+                    <div class="stack-comment" id="stack-comment">
+                        <span class="stack-comment-label" data-i18n="stack.comment.label">Комментарий</span>
+                        <h3 class="stack-comment-title" id="stack-comment-title" data-i18n="stack.python.label">Python</h3>
+                        <p class="stack-comment-text" id="stack-comment-text" data-i18n="stack.python.desc">базовый язык программирования, сейчас его лучше знать каждому</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section reveal">
+            <div class="container">
+                <h2 class="section-title" data-i18n="projects.title">Проекты</h2>
+
+                <div class="projects-card">
+                    <div class="projects-nav" id="projects-nav" role="tablist" aria-label="Projects">
+                        <button class="project-tab active" type="button" data-project="ely" data-icon="src/projects/Ely.png">
+                            <img src="src/projects/Ely.png" alt="" class="project-tab-icon">
+                            <span data-i18n="projects.ely.label">Ely</span>
+                        </button>
+                        <button class="project-tab" type="button" data-project="bdb" data-icon="src/projects/BDB.jpg">
+                            <img src="src/projects/BDB.jpg" alt="" class="project-tab-icon">
+                            <span data-i18n="projects.bdb.label">BDB</span>
+                        </button>
+                        <button class="project-tab" type="button" data-project="cedr" data-icon="src/projects/CedR.png">
+                            <img src="src/projects/CedR.png" alt="" class="project-tab-icon">
+                            <span data-i18n="projects.cedr.label">CedR</span>
+                        </button>
+                    </div>
+
+                    <div class="project-detail" id="project-detail">
+                        <div class="project-detail-head">
+                            <img src="src/projects/Ely.png" alt="" class="project-detail-icon" id="project-detail-icon">
+                            <div class="project-detail-titles">
+                                <span class="project-detail-label" data-i18n="projects.detail.label">Проект</span>
+                                <h3 class="project-detail-title" id="project-detail-title" data-i18n="projects.ely.label">Ely</h3>
+                            </div>
+                        </div>
+
+                        <div class="project-detail-desc" id="project-detail-desc" data-i18n="projects.ely.desc">
+                            <p>Гибридно-типизированный язык программирования с AOT компиляцией, «документальными» объявлениями, собственным EMSTC в многопоточности, сборщиком мусора и F3OPL.</p>
+                            <p>Язык создаётся как удобная и лёгкая альтернатива C++ с чистым синтаксисом и безопасностью памяти, а также кешированием, и прочими современными оптимизациями языков программирования.</p>
+                            <p>Подробнее про концепции вы можете узнать у меня в телеграм-канале.</p>
+                        </div>
+
+                        <div class="project-detail-links">
+                            <div class="project-links-group active" data-links="ely">
+                                <a class="project-link primary" href="https://ely-language.github.io/index.html" target="_blank" rel="noopener" data-i18n="projects.ely.link.site">Сайт Ely</a>
+                                <a class="project-link" href="https://github.com/Ely-Language" target="_blank" rel="noopener" data-i18n="projects.ely.link.github">GitHub</a>
+                            </div>
+
+                            <div class="project-links-group" data-links="bdb">
+                                <a class="project-link primary" href="https://discord.gg/nJhFycZs5" target="_blank" rel="noopener" data-i18n="projects.bdb.link.discord">Discord BDB</a>
+                                <a class="project-link" href="https://t.me/scnddage" target="_blank" rel="noopener" data-i18n="projects.bdb.link.tg_chebishh">ТГК Chebishh</a>
+                                <a class="project-link" href="https://t.me/Altaron" target="_blank" rel="noopener" data-i18n="projects.bdb.link.tg_altaron">ТГК Altaron</a>
+                            </div>
+
+                            <div class="project-links-group" data-links="cedr">
+                                <a class="project-link primary" href="https://t.me/sage_storage/8" target="_blank" rel="noopener" data-i18n="projects.cedr.link.download">Скачать из 2nd Age Storage</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+            <section id="art" class="section reveal">
+            <div class="container">
+                <h2 class="section-title" data-i18n="art.title">Арты</h2>
+
+                <div class="art-carousel" id="art-carousel" tabindex="0">
+                    <div class="art-stage" id="art-stage">
+                        <div class="art-loading" id="art-loading" data-i18n="art.loading">Загрузка…</div>
+                        <img id="art-image" alt="" hidden>
+                        <button class="art-arrow prev" id="art-prev" type="button" aria-label="Previous">‹</button>
+                        <button class="art-arrow next" id="art-next" type="button" aria-label="Next">›</button>
+                        <div class="art-counter" id="art-counter"></div>
+                    </div>
+
+                    <div class="art-caption">
+                        <span class="art-caption-title" id="art-caption-title"></span>
+                        <p class="art-caption-desc" id="art-caption-desc"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacts" class="section contacts-footer reveal">
+            <div class="container">
+                <div class="contacts-top">
+                    <h2 class="section-title" data-i18n="contacts.title">Где меня найти</h2>
+
+                    <div class="contacts-row">
+                        <a class="contact-pill" href="https://www.twitch.tv/chebishh" target="_blank" rel="noopener" title="twitch.tv/chebishh">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
+                            <span>Twitch</span>
+                        </a>
+
+                        <a class="contact-pill" href="https://t.me/scnddage" target="_blank" rel="noopener" title="@scnddage">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                            <span>Telegram</span>
+                        </a>
+
+                        <a class="contact-pill" href="https://www.tiktok.com/@chebishh" target="_blank" rel="noopener" title="@chebishh">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                            <span>TikTok</span>
+                        </a>
+
+                        <a class="contact-pill" href="https://www.donationalerts.com/r/chebishh" target="_blank" rel="noopener" title="DonationAlerts">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                                <text x="12" y="12" text-anchor="middle" dominant-baseline="central"
+                                      font-family="Inter, Arial, sans-serif" font-size="14"
+                                      font-weight="900" letter-spacing="-1">DA</text>
+                            </svg>
+                            <span>DonationAlerts</span>
+                        </a>
+
+                        <a class="contact-pill" href="https://github.com/Chebishh" target="_blank" rel="noopener" title="github.com/Chebishh">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                            <span>GitHub</span>
+                        </a>
+
+                        <a class="contact-pill" href="https://ely-language.github.io/index.html" target="_blank" rel="noopener" title="ely-language.github.io">
+                            <svg viewBox="40 120 920 790" width="24" height="22" fill="currentColor" aria-hidden="true">
+                                <path d="M57 280 H338 V343 H136 V470 H322 V533 H136 V668 H338 V730 H57 Z"/>
+                                <path d="M455 144 L522 252 L532 290 H488 V730 H416 V290 H378 L388 252 Z"/>
+                                <path d="M530 430 H615 L690 650 L765 430 H835 L642 870 H568 L632 720 Z"/>
+                                <circle cx="895" cy="690" r="48"/>
+                            </svg>
+                            <span>Ely Language</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <span class="footer-brand">Chebishh</span>
+                    <span class="footer-sep">·</span>
+                    <span>© <span id="year"></span></span>
+                    <span class="footer-sep">·</span>
+                    <span data-i18n="footer.made">Made with ☕ &amp; C++.</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+        <img src="" alt="preview" id="lightbox-img">
+    </div>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/app.js"></script>
+    <!-- <script src="js/twitch.js"></script> -->
 </body>
+
 </html>

@@ -1,0 +1,189 @@
+/* ===== NAV: Left on banner -> Center on scroll ===== */
+.navbar {
+    position: fixed;
+    top: 14px;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.nav-island {
+    position: absolute;
+    top: 0;
+    left: 18px;
+    right: auto;
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: transparent;
+    border: 1px solid transparent;
+    transform: translateX(0);
+    overflow: hidden;
+    transition:
+        left .45s cubic-bezier(.22, 1, .36, 1),
+        transform .45s cubic-bezier(.22, 1, .36, 1),
+        background .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+    filter: blur(var(--ui-blur));
+    -webkit-filter: blur(var(--ui-blur));
+    will-change: left, transform, filter;
+}
+
+/* Световой свип: только в тёмном состоянии (после скролла) */
+.nav-island::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg,
+            transparent 30%,
+            rgba(255, 255, 255, 0.42) 48%,
+            rgba(255, 250, 210, 0.65) 50%,
+            rgba(255, 255, 255, 0.42) 52%,
+            transparent 70%);
+    transform: translateX(-140%) skewX(-12deg);
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    opacity: 0;
+    animation: none;
+}
+
+.navbar.scrolled .nav-island::after {
+    animation: uiLightSweep 8s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+
+@keyframes uiLightSweep {
+
+    0%,
+    52% {
+        transform: translateX(-140%) skewX(-12deg);
+        opacity: 0;
+    }
+
+    60% {
+        opacity: .95;
+    }
+
+    84%,
+    100% {
+        transform: translateX(140%) skewX(-12deg);
+        opacity: 0;
+    }
+}
+
+/* Тёмное стекло + центр при скролле */
+.navbar.scrolled .nav-island {
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10, 10, 15, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-color: var(--border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    filter: none;
+    -webkit-filter: none;
+}
+
+.nav-island a {
+    color: rgba(10, 10, 15, 0.78);
+    text-decoration: none;
+    font-size: .9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: color .2s ease;
+}
+
+.nav-island a:hover {
+    color: var(--hero-ink);
+}
+
+.nav-sep {
+    width: 1px;
+    height: 16px;
+    background: rgba(10, 10, 15, 0.25);
+    transition: background .3s ease;
+}
+
+.lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: .85rem;
+    color: rgba(10, 10, 15, 0.75);
+    transition: color .2s ease;
+}
+
+.lang-divider {
+    color: rgba(10, 10, 15, 0.3);
+}
+
+.lang-option {
+    transition: color .2s;
+}
+
+.lang-option.active {
+    color: var(--hero-ink);
+    font-weight: 800;
+}
+
+.navbar.scrolled .nav-island a {
+    color: var(--muted);
+}
+
+.navbar.scrolled .nav-island a:hover {
+    color: var(--accent);
+}
+
+.navbar.scrolled .nav-sep {
+    background: var(--border);
+}
+
+.navbar.scrolled .lang-switch {
+    color: var(--muted);
+}
+
+.navbar.scrolled .lang-divider {
+    color: var(--border);
+}
+
+.navbar.scrolled .lang-option.active {
+    color: var(--accent);
+}
+
+/* Мобилки: шрифт крупнее */
+@media (max-width: 560px) {
+    .nav-island {
+        left: 12px;
+        gap: clamp(6px, 2vw, 12px);
+        padding: 6px clamp(10px, 3vw, 16px);
+        max-width: calc(100vw - 24px);
+        overflow: visible;
+    }
+
+    .nav-island a {
+        font-size: clamp(0.72rem, 3.4vw, 0.9rem);
+        letter-spacing: -0.01em;
+    }
+
+    .lang-switch {
+        font-size: clamp(0.7rem, 3.1vw, 0.85rem);
+    }
+
+    .nav-sep {
+        height: 14px;
+    }
+
+    .navbar.scrolled .nav-island {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
