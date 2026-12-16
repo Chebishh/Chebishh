@@ -31,6 +31,11 @@
     height: 100%;
     object-fit: contain;
     display: block;
+    filter: blur(1px);
+}
+
+.hero-avatar-img:hover {
+    filter: blur(0px);
 }
 
 @keyframes avatarSlideIn {
